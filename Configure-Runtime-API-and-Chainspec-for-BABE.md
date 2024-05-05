@@ -1,3 +1,20 @@
+### Add BABE to the [SessionKeys](https://doc.deepernetwork.org/v3/concepts/session-keys/#:~:text=Substrate%20provides%20the%20Session%20pallet,used%20for%20their%20intended%20purpose.)
+Substrate provides the [Session pallet](https://doc.deepernetwork.org/rustdocs/latest/pallet_session/index.html), which allows validators to manage their session keys.
+
+Session keys are "hot keys" that are used by validators to sign consensus-related messages. 
+- They are not meant to be used as account keys that control funds and should only be used for their intended purpose. 
+- They can be changed regularly; your Controller only needs to create new session keys by signing a session's public key and broadcasting this certificate via an extrinsic. 
+- Session keys are also defined generically and made concrete in the runtime.
+```diff
+impl_opaque_keys! {
+    pub struct SessionKeys {
+        pub aura: Aura,
++        pub babe: Babe,
+    }
+}
+```
+You can declare any number of Session keys. The above code declares the BABE session key used in `pallet_session` because we need the validator to sign BABE consensus-related messages.
+
 ### Add Runtime API for BABE
 We need to add additional package to our runtime.
 ```toml
@@ -43,9 +60,3 @@ First, we implement the trait `BabeApi` for the `Runtime` struct with unimplemen
     }
 ```
 ### Configure chain specification for BABE collators
-impl_opaque_keys! {
-    pub struct SessionKeys {
-        pub aura: Aura,
-        pub babe: Babe,
-    }
-}
