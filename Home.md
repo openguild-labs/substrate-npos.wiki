@@ -4,5 +4,5 @@ You can learn more about `pop-cli` here: https://github.com/r0gue-io/pop-cli
 - Install the `pop-cli`: cargo install --locked --git https://github.com/r0gue-io/pop-cli
 - Create a new parachain boilerplate code with `pop new parachain substrate-npos`
 - Build your newly created local parachain with `cd substrate-npos && pop run parachain`
-- Run your local relaychain network using Zombienet with `pop up parachain -f ./zombienet.toml`
+- Run your local relaychain network using Zombienet with `pop up parachain -f ./network.toml`
 Now you are ready to kickstart working on the later steps.
