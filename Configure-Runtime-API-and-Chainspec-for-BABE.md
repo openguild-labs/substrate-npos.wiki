@@ -81,3 +81,4 @@ fn testnet_genesis(
     id: ParaId,
 ) -> serde_json::Value {...}
 ```
+Learn more about [Setting up the Collator](https://hackmd.io/@s_iGZLIITG6WjSgnFX0pcg/the-collator-setup-guide).
