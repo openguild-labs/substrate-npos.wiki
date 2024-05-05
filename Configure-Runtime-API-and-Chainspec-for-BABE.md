@@ -19,7 +19,7 @@ impl_opaque_keys! {
 You can declare any number of Session keys. The above code declares the BABE session key used in `pallet_session` because we need the validator to sign BABE consensus-related messages.
 
 ### Add Runtime API for BABE
-We need to add additional package to our runtime.
+We need to add additional [`sp_consensus_babe`](https://paritytech.github.io/polkadot-sdk/master/sp_consensus_babe/index.html) package to our runtime. This package contains the primitives types and utilities for the BABE consensus. 
 ```toml
 sp-consensus-babe = { workspace = true }
 
