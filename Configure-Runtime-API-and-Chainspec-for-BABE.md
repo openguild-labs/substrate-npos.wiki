@@ -60,3 +60,21 @@ First, we implement the trait `BabeApi` for the `Runtime` struct with unimplemen
     }
 ```
 ### Configure chain specification for BABE collators
+For now, we don't remove code related to AURA yet, we will work on it after BABE is successfully implemented in our Runtime and Node. It would be clearer if you visit the code directly to view the changes but here is some of the changes made to the `node/src/chain_spec.rs`
+```diff
+pub fn template_session_keys(
+    aura: AuraId,
++    babe: BabeId,
+) -> parachain_template_runtime::SessionKeys {
+-    parachain_template_runtime::SessionKeys { aura: keys }
++    parachain_template_runtime::SessionKeys { aura, babe }
+}
+
+fn testnet_genesis(
+-    invulnerables: Vec<(AccountId, AuraId)>,
++    invulnerables: Vec<(AccountId, AuraId, BabeId)>,
+    endowed_accounts: Vec<AccountId>,
+    root: AccountId,
+    id: ParaId,
+) -> serde_json::Value {...}
+```
