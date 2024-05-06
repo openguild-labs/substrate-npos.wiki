@@ -62,6 +62,9 @@ First, we implement the trait `BabeApi` for the `Runtime` struct with unimplemen
         }
     }
 ```
+- [`sp_consensus_babe::OpaqueKeyOwnershipProof`](https://paritytech.github.io/polkadot-sdk/master/sp_consensus_babe/struct.OpaqueKeyOwnershipProof.html): An opaque type used to represent the key ownership proof at the runtime API boundary. The inner value is an encoded representation of the actual key ownership proof which will be parameterized when defining the runtime. At the runtime API boundary this type is unknown and as such we keep this opaque representation, implementors of the runtime API will have to make sure that all usages of OpaqueKeyOwnershipProof refer to the same type.
+
+
 ### Configure chain specification for BABE collators
 For now, we don't remove code related to AURA yet, we will work on it after BABE is successfully implemented in our Runtime and Node. It would be clearer if you visit the code directly to view the changes but here is some of the changes made to the `node/src/chain_spec.rs`
 ```diff
