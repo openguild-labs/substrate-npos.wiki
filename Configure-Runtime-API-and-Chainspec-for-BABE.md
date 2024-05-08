@@ -8,6 +8,7 @@
 
 ## What is [Runtime API](https://docs.substrate.io/reference/runtime-apis/) in Substrate?
 Substrate node consist of outer node services and a runtime and this separation of responsibilities is an important concept for designing Susbtrate-based chains and building upgradable logic. However, the outer node services and the runtime must communicate with each other to complete many critical operations, including reading and writing data and performing state transitions. The outer node services communicate with the runtime by calling runtime application programming interfaces to perform specific tasks.
+- [How to add Custom RPC?](https://substrate.stackexchange.com/questions/5554/how-to-add-custom-rpcs)
 
 ## Configure collator key set
 ### Add BABE to the [SessionKeys](https://doc.deepernetwork.org/v3/concepts/session-keys/#:~:text=Substrate%20provides%20the%20Session%20pallet,used%20for%20their%20intended%20purpose.)
