@@ -1,6 +1,11 @@
 ### Related code commits
 - [Configure Runtime API and Chainspec for BABE](https://github.com/openguild-labs/substrate-npos/commit/fa0a4d6cf3c2148e9bc6469223307c100ab1549c)
 
+### Additional dependencies
+- [sc-consensus-babe](https://docs.rs/sc-consensus-babe/latest/sc_consensus_babe/): Subtrate core utilities for BABE
+- [sc-consensus-epochs](https://docs.rs/sc-consensus-epochs/0.36.0/sc_consensus_epochs/index.html#): Generic utilities for epoch-based consensus engines.
+- [sc-consensus-babe-rpc](https://crates.io/crates/sc-consensus-babe-rpc): RPC api for babe.
+
 ### Add BABE to the [SessionKeys](https://doc.deepernetwork.org/v3/concepts/session-keys/#:~:text=Substrate%20provides%20the%20Session%20pallet,used%20for%20their%20intended%20purpose.)
 Substrate provides the [Session pallet](https://doc.deepernetwork.org/rustdocs/latest/pallet_session/index.html), which allows validators to manage their session keys.
 
