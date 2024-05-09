@@ -2,6 +2,7 @@
 - [Configure Runtime API and Chainspec for BABE](https://github.com/openguild-labs/substrate-npos/commit/fa0a4d6cf3c2148e9bc6469223307c100ab1549c)
 
 ## Additional dependencies
+Below are mixes of core libraries and primitive libraries. To understand the library structure of Substrate. [Read this documentation](https://docs.substrate.io/build/libraries/)
 | Crate name    | Description | Type |
 | -------- | ------- | ---- |
 | [sc-consensus-babe](https://docs.rs/sc-consensus-babe/latest/sc_consensus_babe/) | Subtrate core utilities for BABE | Core |
