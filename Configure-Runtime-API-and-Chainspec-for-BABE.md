@@ -14,6 +14,7 @@ Below are mixes of core libraries and primitive libraries. To understand the lib
 | [sp_consensus](https://docs.rs/sp-consensus/0.35.0/sp_consensus/index.html) | Common utilities for building and using consensus engines in substrate. | Primitive |
 | [sc_rpc_api](https://docs.rs/sc-rpc-api/latest/sc_rpc_api/) | A collection of RPC methods and subscriptions supported by all substrate clients. | Core |
 | [sc_consensus_slots](https://paritytech.github.io/polkadot-sdk/master/sc_consensus_slots/index.html) | Some consensus algorithms have a concept of slots, which are intervals in time during which certain events can and/or must occur. This crate provides generic functionality for slots. | Core |
+| [sp_transaction_storage_proof](https://docs.rs/sp-transaction-storage-proof/latest/sp_transaction_storage_proof/) | Storage proof primitives. Contains types and basic code to extract storage proofs for indexed transactions. | Primitive | 
 
 ## What is [Runtime API](https://docs.substrate.io/reference/runtime-apis/) in Substrate?
 Substrate node consist of outer node services and a runtime and this separation of responsibilities is an important concept for designing Susbtrate-based chains and building upgradable logic. However, the outer node services and the runtime must communicate with each other to complete many critical operations, including reading and writing data and performing state transitions. The outer node services communicate with the runtime by calling runtime application programming interfaces to perform specific tasks.
