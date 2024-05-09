@@ -2,11 +2,13 @@
 - [Configure Runtime API and Chainspec for BABE](https://github.com/openguild-labs/substrate-npos/commit/fa0a4d6cf3c2148e9bc6469223307c100ab1549c)
 
 ## Additional dependencies
-- [sc-consensus-babe](https://docs.rs/sc-consensus-babe/latest/sc_consensus_babe/): Subtrate core utilities for BABE
-- [sc-consensus-epochs](https://docs.rs/sc-consensus-epochs/0.36.0/sc_consensus_epochs/index.html#): Generic utilities for epoch-based consensus engines.
-- [sc-consensus-babe-rpc](https://crates.io/crates/sc-consensus-babe-rpc): RPC api for babe.
-- [sc-consensus-grandpa](https://docs.rs/sc-consensus-grandpa/0.22.0/sc_consensus_grandpa/index.html): Integration of the GRANDPA finality gadget into substrate.
-- [sp-consensus-grandpa](https://crates.io/crates/sp-consensus-grandpa): Primitives for GRANDPA integration, suitable for WASM compilation.
+| Crate name    | Description | Type |
+| -------- | ------- | ---- |
+| [sc-consensus-babe](https://docs.rs/sc-consensus-babe/latest/sc_consensus_babe/) | Subtrate core utilities for BABE | Core |
+| [sc-consensus-epochs](https://docs.rs/sc-consensus-epochs/0.36.0/sc_consensus_epochs/index.html#) | Generic utilities for epoch-based consensus engines. | Core | 
+| [sc-consensus-babe-rpc](https://crates.io/crates/sc-consensus-babe-rpc) | RPC api for babe. | Core |
+| [sc-consensus-grandpa](https://docs.rs/sc-consensus-grandpa/0.22.0/sc_consensus_grandpa/index.html) | Integration of the GRANDPA finality gadget into substrate. | Core |
+| [sp-consensus-grandpa](https://crates.io/crates/sp-consensus-grandpa) | Primitives for GRANDPA integration, suitable for WASM compilation. | Primitive |
 
 ## What is [Runtime API](https://docs.substrate.io/reference/runtime-apis/) in Substrate?
 Substrate node consist of outer node services and a runtime and this separation of responsibilities is an important concept for designing Susbtrate-based chains and building upgradable logic. However, the outer node services and the runtime must communicate with each other to complete many critical operations, including reading and writing data and performing state transitions. The outer node services communicate with the runtime by calling runtime application programming interfaces to perform specific tasks.
