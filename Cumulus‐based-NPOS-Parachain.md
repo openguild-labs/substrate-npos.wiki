@@ -9,7 +9,7 @@ Cumulus clouds are shaped sort of like dots; together they form a system that is
 
 Learn more about [Cumulus](https://github.com/paritytech/polkadot-sdk/tree/master/cumulus)
 
-## Cumulus Palelt Parchain System
+## Cumulus Pallet Parchain System
 
 `cumulus-pallet-parachain-system` is a base pallet for Cumulus-based parachains.
 
