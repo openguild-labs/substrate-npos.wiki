@@ -84,22 +84,60 @@ First, we implement the trait `BabeApi` for the `Runtime` struct with unimplemen
     }
 ```
 - [`sp_consensus_babe::OpaqueKeyOwnershipProof`](https://paritytech.github.io/polkadot-sdk/master/sp_consensus_babe/struct.OpaqueKeyOwnershipProof.html): An opaque type used to represent the key ownership proof at the runtime API boundary. The inner value is an encoded representation of the actual key ownership proof which will be parameterized when defining the runtime. At the runtime API boundary this type is unknown and as such we keep this opaque representation, implementors of the runtime API will have to make sure that all usages of OpaqueKeyOwnershipProof refer to the same type.
+### Add Runtime API for Grandpa
+```rs
+impl sp_consensus_grandpa::GrandpaApi<Block> for Runtime {
+        fn grandpa_authorities() -> sp_consensus_grandpa::AuthorityList {
+            Grandpa::grandpa_authorities()
+        }
 
+        fn current_set_id() -> sp_consensus_grandpa::SetId {
+            Grandpa::current_set_id()
+        }
 
-### Configure chain specification for BABE collators
+        fn submit_report_equivocation_unsigned_extrinsic(
+            equivocation_proof: sp_consensus_grandpa::EquivocationProof<
+                <Block as BlockT>::Hash,
+                NumberFor<Block>,
+            >,
+            key_owner_proof: sp_consensus_grandpa::OpaqueKeyOwnershipProof,
+        ) -> Option<()> {
+            let key_owner_proof = key_owner_proof.decode()?;
+
+            Grandpa::submit_unsigned_equivocation_report(
+                equivocation_proof,
+                key_owner_proof,
+            )
+        }
+
+        fn generate_key_ownership_proof(
+            _set_id: sp_consensus_grandpa::SetId,
+            authority_id: GrandpaId,
+        ) -> Option<sp_consensus_grandpa::OpaqueKeyOwnershipProof> {
+            use codec::Encode;
+
+            Historical::prove((sp_consensus_grandpa::KEY_TYPE, authority_id))
+                .map(|p| p.encode())
+                .map(sp_consensus_grandpa::OpaqueKeyOwnershipProof::new)
+        }
+    }
+```
+
+### Configure chain specification for BABE / GRANDPA collators
 For now, we don't remove code related to AURA yet, we will work on it after BABE is successfully implemented in our Runtime and Node. It would be clearer if you visit the code directly to view the changes but here is some of the changes made to the `node/src/chain_spec.rs`
 ```diff
 pub fn template_session_keys(
-    aura: AuraId,
+-    aura: AuraId,
 +    babe: BabeId,
++    grandpa: GrandpaId,
 ) -> parachain_template_runtime::SessionKeys {
 -    parachain_template_runtime::SessionKeys { aura: keys }
-+    parachain_template_runtime::SessionKeys { aura, babe }
++    parachain_template_runtime::SessionKeys { babe, grandpa }
 }
 
 fn testnet_genesis(
 -    invulnerables: Vec<(AccountId, AuraId)>,
-+    invulnerables: Vec<(AccountId, AuraId, BabeId)>,
++    invulnerables: Vec<(AccountId, BabeId, GrandpaId)>,
     endowed_accounts: Vec<AccountId>,
     root: AccountId,
     id: ParaId,
