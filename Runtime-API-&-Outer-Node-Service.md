@@ -1,3 +1,5 @@
+![Screenshot 2024-05-12 at 13 17 47](https://github.com/openguild-labs/substrate-npos/assets/56880684/6c2b4ee5-ea4d-4db3-bbaf-73d7a7f0e9c1)
+
 ## Related code commits
 - [Configure Runtime API and Chainspec for BABE](https://github.com/openguild-labs/substrate-npos/commit/fa0a4d6cf3c2148e9bc6469223307c100ab1549c)
 
