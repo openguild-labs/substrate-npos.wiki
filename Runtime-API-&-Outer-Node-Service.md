@@ -31,8 +31,9 @@ Session keys are "hot keys" that are used by validators to sign consensus-relate
 ```diff
 impl_opaque_keys! {
     pub struct SessionKeys {
-        pub aura: Aura,
+-        pub aura: Aura,
 +        pub babe: Babe,
++        pub grandpa: Grandpa,
     }
 }
 ```
