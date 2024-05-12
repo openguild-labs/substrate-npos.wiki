@@ -6,3 +6,5 @@ You can learn more about `pop-cli` here: https://github.com/r0gue-io/pop-cli
 - Build your newly created local parachain with `cd substrate-npos && pop run parachain`
 - Run your local relaychain network using Zombienet with `pop up parachain -f ./network.toml`
 Now you are ready to kickstart working on the later steps.
+## Learning Materials
+- [The Path of Parachain Block](https://polkadot.network/blog/the-path-of-a-parachain-block)
