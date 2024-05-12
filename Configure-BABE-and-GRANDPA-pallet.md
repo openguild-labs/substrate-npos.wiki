@@ -184,3 +184,56 @@ There are three other type that requires a further explanation `Offences, Histor
 ```rs
 pub const ReportLongevity: u64 = 24 * 28 * 6 * EpochDuration::get();
 ```
+
+## Add GRANDPA finality gadget to Runtime Modules
+```diff
+// Create the runtime by composing the FRAME pallets that were previously configured.
+construct_runtime!(
+    pub enum Runtime {
+        // System support stuff.
+        System: frame_system = 0,
+        ParachainSystem: cumulus_pallet_parachain_system = 1,
+        Timestamp: pallet_timestamp = 2,
+        ParachainInfo: parachain_info = 3,
+
+        // Monetary stuff.
+        Balances: pallet_balances = 10,
+        TransactionPayment: pallet_transaction_payment = 11,
+
+        // Governance
+        Sudo: pallet_sudo = 15,
+
+        // Collator support. The order of these 4 are important and shall not change.
+        Authorship: pallet_authorship = 20,
+        CollatorSelection: pallet_collator_selection = 21,
+        Session: pallet_session = 22, // also used in for the staking feature
+
+        // XCM helpers.
+        XcmpQueue: cumulus_pallet_xcmp_queue = 30,
+        PolkadotXcm: pallet_xcm = 31,
+        CumulusXcm: cumulus_pallet_xcm = 32,
+        MessageQueue: pallet_message_queue = 33,
+
+        // NPOS relevant pallets
+        Babe: pallet_babe = 34,
++        Grandpa: pallet_grandpa = 35,
+        Historical: pallet_session::historical::{Pallet} = 36,
+        Offences: pallet_offences = 37,
+        // Staking: pallet_staking,
+    }
+);
+```
+[GRANDPA Consensus module for runtime.](https://docs.rs/pallet-grandpa/latest/pallet_grandpa/) This manages the GRANDPA authority set ready for the native code. These authorities are only for GRANDPA finality, not for consensus overall. In the future, it will also handle misbehavior reports, and on-chain finality notifications.
+```rs
+impl pallet_grandpa::Config for Runtime {
+    type RuntimeEvent = RuntimeEvent;
+    type WeightInfo = ();
+    type MaxAuthorities = ConstU32<32>;
+    type MaxNominators = MaxNominators;
+    type MaxSetIdSessionEntries = ConstU64<0>;
+    type KeyOwnerProof = <Historical as KeyOwnerProofSystem<(KeyTypeId, GrandpaId)>>::Proof;
+    type EquivocationReportSystem =
+        pallet_grandpa::EquivocationReportSystem<Self, Offences, Historical, ReportLongevity>;
+}
+```
+Because GRANDPA and BABE is usually used together, the type parameters used in `pallet-grandpa` is also similar to type parameters of `pallet-babe`.
